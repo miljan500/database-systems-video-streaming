@@ -1,5 +1,13 @@
 ## Zadatak 16 - Baza podataka VIDEO STREAMING
+<div align="center">
+  <img
+    width="667"
+    src="https://github.com/user-attachments/assets/d76dae34-f6fb-40aa-a3b4-0ac1243464d5"
+    alt="Baza podataka VIDEO STREAMING"
+  />
+</div>
 
+### Opis zahteva
 Potrebno je projektovati relacionu bazu podataka koja će čuvati sve informacije neophodne za rad
 platforme za distribuciju video sadržaja.<br><br>
 U sistemu se pamte podaci o svim sadržajima. Za svaki **sadržaj** se pamti jedinstveni identifikator, naslov,
@@ -28,3 +36,7 @@ sadržaj, datum i vreme početka, datum i vreme završetka, uređaj, lokacija pr
 i procenat odgledanog sadržaja. Uređaji mogu biti telefon, tablet, računar, smart TV, set-top box ili igračka
 konzola. Takođe se beleže događaji kao što su pauza, nastavak, premotavanje, prekid reprodukcije,
 promena kvaliteta i prijava problema.
+
+## EER Dijagram:
+<img width="2668" height="1833" alt="EER_dijagram" src="https://github.com/user-attachments/assets/389d6900-27fc-4d3f-8442-56b7271c4acb" />
+
