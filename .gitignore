@@ -1,0 +1,13 @@
+
+.vs/
+*.user
+*.suo
+
+**/bin/
+**/obj/
+
+*.sln.docstates
+
+*.tmp
+*.log
+*.cache
