@@ -30,7 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             pictureBox1 = new PictureBox();
-            helpProvider1 = new HelpProvider();
             label1 = new Label();
             pictureBox2 = new PictureBox();
             button2 = new Button();
@@ -38,6 +37,7 @@
             button3 = new Button();
             button4 = new Button();
             button5 = new Button();
+            button6 = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
@@ -65,10 +65,11 @@
             // 
             // pictureBox2
             // 
+            pictureBox2.Dock = DockStyle.Bottom;
             pictureBox2.Image = Properties.Resources.footer;
-            pictureBox2.Location = new Point(3, 412);
+            pictureBox2.Location = new Point(0, 472);
             pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(921, 145);
+            pictureBox2.Size = new Size(960, 145);
             pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox2.TabIndex = 2;
             pictureBox2.TabStop = false;
@@ -76,59 +77,76 @@
             // button2
             // 
             button2.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button2.Location = new Point(397, 306);
+            button2.Location = new Point(549, 303);
             button2.Name = "button2";
             button2.Size = new Size(126, 40);
             button2.TabIndex = 4;
-            button2.Text = "button2";
+            button2.TabStop = false;
+            button2.Text = "Pretplate";
             button2.UseVisualStyleBackColor = true;
             // 
             // button1
             // 
             button1.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button1.Location = new Point(263, 306);
+            button1.Location = new Point(401, 303);
             button1.Name = "button1";
             button1.Size = new Size(126, 40);
             button1.TabIndex = 5;
-            button1.Text = "button1";
+            button1.TabStop = false;
+            button1.Text = "Korisnici";
             button1.UseVisualStyleBackColor = true;
             // 
             // button3
             // 
             button3.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button3.Location = new Point(529, 306);
+            button3.Location = new Point(401, 365);
             button3.Name = "button3";
             button3.Size = new Size(126, 40);
             button3.TabIndex = 6;
-            button3.Text = "button3";
+            button3.TabStop = false;
+            button3.Text = "Licence";
             button3.UseVisualStyleBackColor = true;
             // 
             // button4
             // 
             button4.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button4.Location = new Point(131, 306);
+            button4.Location = new Point(252, 303);
             button4.Name = "button4";
             button4.Size = new Size(126, 40);
             button4.TabIndex = 7;
-            button4.Text = "button4";
+            button4.TabStop = false;
+            button4.Text = "Sadržaji";
             button4.UseVisualStyleBackColor = true;
             // 
             // button5
             // 
             button5.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button5.Location = new Point(661, 306);
+            button5.Location = new Point(549, 365);
             button5.Name = "button5";
             button5.Size = new Size(126, 40);
             button5.TabIndex = 8;
-            button5.Text = "button5";
+            button5.TabStop = false;
+            button5.Text = "Gledanja";
             button5.UseVisualStyleBackColor = true;
+            // 
+            // button6
+            // 
+            button6.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            button6.Location = new Point(252, 365);
+            button6.Name = "button6";
+            button6.Size = new Size(126, 40);
+            button6.TabIndex = 9;
+            button6.TabStop = false;
+            button6.Text = "Audio i titlovi";
+            button6.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.GhostWhite;
-            ClientSize = new Size(916, 569);
+            ClientSize = new Size(960, 617);
+            Controls.Add(button6);
             Controls.Add(button5);
             Controls.Add(button4);
             Controls.Add(button3);
@@ -150,13 +168,13 @@
         #endregion
 
         private PictureBox pictureBox1;
-        private HelpProvider helpProvider1;
         private Label label1;
         private PictureBox pictureBox2;
-        private Button button2;
         private Button button1;
+        private Button button2;
         private Button button3;
         private Button button4;
         private Button button5;
+        private Button button6;
     }
 }
