@@ -46,7 +46,8 @@ CREATE TABLE PAKET (
     Broj_uredjaja NUMBER(3),
     Rezolucija VARCHAR2(30),
     CONSTRAINT CK_Tipa_Paketa CHECK(Tip_paketa IN ('OSNOVNI', 'STANDARDNI', 'PREMIUM', 'SPORTSKI', 'STUDENTSKI', 'PROMOTIVNI')),
-    CONSTRAINT CK_Dostupnost_pr_b CHECK (Dostupnost_preuzimanja IN (0, 1))
+    CONSTRAINT CK_Dostupnost_pr_b CHECK (Dostupnost_preuzimanja IN (0, 1)),
+    CONSTRAINT CK_Rezolucije CHECK(Rezolucija IN ('HD', 'FULL_HD', '4K'))
 );
 
 CREATE TABLE NALOG (
