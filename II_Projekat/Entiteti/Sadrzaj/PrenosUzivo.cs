@@ -5,7 +5,6 @@ namespace SBP_VideoStreaming.Entiteti
 {
     public class PrenosUzivo : Sadrzaj
     {
-        public virtual int ID_sadrzaja { get; set; }
         public virtual DateTime Vreme_pocetka { get; set; }
         public virtual string Kanal_emitovanja { get; set; }
         public virtual string Status_prenosa { get; set; }

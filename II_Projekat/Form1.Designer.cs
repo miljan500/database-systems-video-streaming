@@ -44,6 +44,7 @@
             // 
             // pictureBox1
             // 
+            pictureBox1.Anchor = AnchorStyles.Top;
             pictureBox1.Image = Properties.Resources.logo1;
             pictureBox1.Location = new Point(294, 12);
             pictureBox1.Name = "pictureBox1";
@@ -54,6 +55,7 @@
             // 
             // label1
             // 
+            label1.Anchor = AnchorStyles.Top;
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 21.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Firebrick;
@@ -76,6 +78,7 @@
             // 
             // button2
             // 
+            button2.Anchor = AnchorStyles.Top;
             button2.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button2.Location = new Point(549, 303);
             button2.Name = "button2";
@@ -87,6 +90,7 @@
             // 
             // button1
             // 
+            button1.Anchor = AnchorStyles.Top;
             button1.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button1.Location = new Point(401, 303);
             button1.Name = "button1";
@@ -98,6 +102,7 @@
             // 
             // button3
             // 
+            button3.Anchor = AnchorStyles.Top;
             button3.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button3.Location = new Point(401, 365);
             button3.Name = "button3";
@@ -109,6 +114,7 @@
             // 
             // button4
             // 
+            button4.Anchor = AnchorStyles.Top;
             button4.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button4.Location = new Point(252, 303);
             button4.Name = "button4";
@@ -117,9 +123,11 @@
             button4.TabStop = false;
             button4.Text = "Sadržaji";
             button4.UseVisualStyleBackColor = true;
+            button4.Click += button4_Click;
             // 
             // button5
             // 
+            button5.Anchor = AnchorStyles.Top;
             button5.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button5.Location = new Point(549, 365);
             button5.Name = "button5";
@@ -131,6 +139,7 @@
             // 
             // button6
             // 
+            button6.Anchor = AnchorStyles.Top;
             button6.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button6.Location = new Point(252, 365);
             button6.Name = "button6";
