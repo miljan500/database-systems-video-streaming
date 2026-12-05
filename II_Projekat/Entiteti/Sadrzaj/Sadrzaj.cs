@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace SBP2.Entiteti
 {
-    public class Sadrzaj
+    public abstract class Sadrzaj
     {
         public virtual int ID_sadrzaja { get; set; }
         public virtual string Naslov { get; set; }
