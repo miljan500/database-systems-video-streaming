@@ -23,23 +23,17 @@ namespace SBP2.Mapiranja
             HasMany(x => x.Gledanja)
                 .KeyColumns.Add("ID_naloga", "Naziv_profila")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
 
             HasMany(x => x.Preporuke)
                 .KeyColumns.Add("ID_naloga", "Naziv_profila")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
 
             HasMany(x => x.OgranicenjaSadrzaja)
                 .KeyColumns.Add("ID_naloga", "Naziv_profila")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
         }
     }
 }

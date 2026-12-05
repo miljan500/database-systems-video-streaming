@@ -23,24 +23,16 @@ namespace SBP2.Mapiranja
 
             HasMany(x => x.Nalozi)
                 .KeyColumn("ID_trenutnog_paketa")
-                .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Inverse();
 
             HasMany(x => x.IstorijePretplate)
                 .KeyColumn("ID_paketa")
-                .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Inverse();
 
             HasMany(x => x.RegioniVazenja)
                 .KeyColumn("ID_paketa")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
         }
     }
 }

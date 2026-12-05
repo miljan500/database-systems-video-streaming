@@ -26,9 +26,7 @@ namespace SBP2.Mapiranja
             HasMany(x => x.Epizode)
                 .KeyColumns.Add("ID_serije", "Redni_broj_sezone")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
         }
     }
 }

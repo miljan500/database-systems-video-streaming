@@ -25,30 +25,20 @@ namespace SBP2.Mapiranja
             HasMany(x => x.Gledanja)
                 .KeyColumn("ID_sadrzaja")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
 
             HasMany(x => x.Licence)
                 .KeyColumn("ID_sadrzaja")
-                .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Inverse();
 
             HasMany(x => x.Preporuke)
                 .KeyColumn("ID_sadrzaja")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
 
             HasMany(x => x.Zanrovi)
                 .KeyColumn("ID_sadrzaja")
-                .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Inverse();
         }
     }
 }

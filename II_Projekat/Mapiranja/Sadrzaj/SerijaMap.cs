@@ -14,9 +14,7 @@ namespace SBP2.Mapiranja
             HasMany(x => x.Sezone)
                 .KeyColumn("ID_serije")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
         }
     }
 }

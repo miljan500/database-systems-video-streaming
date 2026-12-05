@@ -20,19 +20,15 @@ namespace SBP2.Mapiranja
             Map(x => x.Vreme_zavrsetka).Column("Vreme_zavrsetka");
 
             References(x => x.Sadrzaj)
-                .Column("ID_sadrzaja")
-                .LazyLoad();
+                .Column("ID_sadrzaja");
 
             References(x => x.Profil)
-                .Columns("ID_naloga", "Naziv_profila")
-                .LazyLoad();
+                .Columns("ID_naloga", "Naziv_profila");
 
             HasMany(x => x.Dogadjaji)
                 .KeyColumn("ID_gledanja")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
         }
     }
 }

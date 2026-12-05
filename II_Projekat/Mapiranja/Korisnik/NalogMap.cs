@@ -23,22 +23,17 @@ namespace SBP2.Mapiranja
             Map(x => x.Tip_placanja).Column("Tip_placanja");
 
             References(x => x.TrenutniPaket)
-                .Column("ID_trenutnog_paketa")
-                .LazyLoad();
+                .Column("ID_trenutnog_paketa");
 
             HasMany(x => x.IstorijePretplate)
                 .KeyColumn("ID_naloga")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
 
             HasMany(x => x.Profili)
                 .KeyColumn("ID_naloga")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
         }
     }
 }

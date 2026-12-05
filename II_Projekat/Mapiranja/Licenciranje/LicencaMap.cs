@@ -22,31 +22,22 @@ namespace SBP2.Mapiranja
 
             HasMany(x => x.Sadrzaji)
                 .KeyColumn("ID_licence")
-                .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Inverse();
 
             HasMany(x => x.OgranicenjaDistribucije)
                 .KeyColumn("ID_licence")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
 
             HasMany(x => x.Jezici)
                 .KeyColumn("ID_licence")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
 
             HasMany(x => x.RegioniPokrivanja)
                 .KeyColumn("ID_licence")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
         }
     }
 }

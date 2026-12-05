@@ -17,12 +17,10 @@ namespace SBP2.Mapiranja
             Map(x => x.Datum).Column("Datum");
 
             References(x => x.Nalog)
-                .Column("ID_naloga")
-                .LazyLoad();
+                .Column("ID_naloga");
 
             References(x => x.Paket)
-                .Column("ID_paketa")
-                .LazyLoad();
+                .Column("ID_paketa");
         }
     }
 }

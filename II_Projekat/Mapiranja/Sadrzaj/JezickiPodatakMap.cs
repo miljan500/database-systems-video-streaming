@@ -20,16 +20,13 @@ namespace SBP2.Mapiranja
             Map(x => x.Tip_sadrzaja).Column("Tip_sadrzaja");
 
             References(x => x.Epizoda)
-                .Columns("ID_serije", "Redni_broj_sezone", "Redni_broj_epizode")
-                .LazyLoad();
+                .Columns("ID_serije", "Redni_broj_sezone", "Redni_broj_epizode");
 
             References(x => x.Film)
-                .Column("ID_filma")
-                .LazyLoad();
+                .Column("ID_filma");
 
             References(x => x.Prenos)
-                .Column("ID_prenosa")
-                .LazyLoad();
-        }
+                .Column("ID_prenosa");
+         }
     }
 }

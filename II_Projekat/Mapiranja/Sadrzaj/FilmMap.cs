@@ -18,9 +18,7 @@ namespace SBP2.Mapiranja
             HasMany(x => x.Nagrade)
                 .KeyColumn("ID_filma")
                 .Inverse()
-                .Cascade.AllDeleteOrphan()
-                .LazyLoad()
-                .AsBag();
+                .Cascade.AllDeleteOrphan();
         }
     }
 }
