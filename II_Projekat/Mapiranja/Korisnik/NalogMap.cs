@@ -1,7 +1,7 @@
 using FluentNHibernate.Mapping;
-using SBP2.Entiteti;
+using SBP_VideoStreaming.Entiteti;
 
-namespace SBP2.Mapiranja
+namespace SBP_VideoStreaming.Mapiranja
 {
     public class NalogMap : ClassMap<Nalog>
     {

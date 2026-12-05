@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace SBP2.Entiteti
+namespace SBP_VideoStreaming.Entiteti
 {
     public class Nagrada
     {
