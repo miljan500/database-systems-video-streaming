@@ -17,16 +17,16 @@ namespace SBP2
             {
                 if (_sessionFactory == null)
                 {
-                    string serverIP = ConfigurationManager.AppSettings["serverIP"];
+                    string serverIP = ConfigurationManager.AppSettings["server"];
                     string port = ConfigurationManager.AppSettings["port"];
-                    string imeBaze = ConfigurationManager.AppSettings["imeBaze"];
+                    string dbName = ConfigurationManager.AppSettings["dbName"];
 
                     string username = ConfigurationManager.AppSettings["username"];
-                    string sifra = ConfigurationManager.AppSettings["sifra"];
+                    string password = ConfigurationManager.AppSettings["password"];
 
                     string connectionString =
-                        $"Data Source=(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST={serverIP})(PORT={port})))(CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME={imeBaze})));" +
-                        $"User Id={username};Password={sifra};";
+                        $"Data Source=(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST={serverIP})(PORT={port})))(CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME={dbName})));" +
+                        $"User Id={username};Password={password};";
 
                     try
                     {
