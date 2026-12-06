@@ -69,12 +69,23 @@
             label14 = new Label();
             date1 = new DateTimePicker();
             label13 = new Label();
+            panelSerija = new Panel();
+            date3 = new DateTimePicker();
+            label20 = new Label();
+            date2 = new DateTimePicker();
+            tb10 = new RichTextBox();
+            label19 = new Label();
+            label16 = new Label();
+            tb9 = new TextBox();
+            label17 = new Label();
+            label18 = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)num1).BeginInit();
             groupBox1.SuspendLayout();
             panelFilm.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)num2).BeginInit();
             panelPrenos.SuspendLayout();
+            panelSerija.SuspendLayout();
             SuspendLayout();
             // 
             // panel1
@@ -380,16 +391,16 @@
             panelFilm.Controls.Add(label11);
             panelFilm.Controls.Add(tb6);
             panelFilm.Controls.Add(label10);
-            panelFilm.Location = new Point(56, 402);
+            panelFilm.Location = new Point(40, 402);
             panelFilm.Name = "panelFilm";
-            panelFilm.Size = new Size(354, 139);
+            panelFilm.Size = new Size(375, 139);
             panelFilm.TabIndex = 68;
             // 
             // tb7
             // 
             tb7.Anchor = AnchorStyles.Top;
             tb7.Font = new Font("Segoe UI", 12F);
-            tb7.Location = new Point(103, 50);
+            tb7.Location = new Point(113, 50);
             tb7.Name = "tb7";
             tb7.Size = new Size(240, 29);
             tb7.TabIndex = 74;
@@ -399,7 +410,7 @@
             label12.Anchor = AnchorStyles.Top;
             label12.AutoSize = true;
             label12.Font = new Font("Segoe UI", 12F);
-            label12.Location = new Point(0, 50);
+            label12.Location = new Point(10, 50);
             label12.Name = "label12";
             label12.Size = new Size(84, 21);
             label12.TabIndex = 73;
@@ -409,7 +420,7 @@
             // 
             num2.Anchor = AnchorStyles.Top;
             num2.Font = new Font("Segoe UI", 12F);
-            num2.Location = new Point(114, 94);
+            num2.Location = new Point(124, 94);
             num2.Maximum = new decimal(new int[] { 99999, 0, 0, 0 });
             num2.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             num2.Name = "num2";
@@ -422,7 +433,7 @@
             label11.Anchor = AnchorStyles.Top;
             label11.AutoSize = true;
             label11.Font = new Font("Segoe UI", 12F);
-            label11.Location = new Point(0, 94);
+            label11.Location = new Point(10, 94);
             label11.Name = "label11";
             label11.Size = new Size(108, 21);
             label11.TabIndex = 72;
@@ -432,7 +443,7 @@
             // 
             tb6.Anchor = AnchorStyles.Top;
             tb6.Font = new Font("Segoe UI", 12F);
-            tb6.Location = new Point(103, 15);
+            tb6.Location = new Point(113, 15);
             tb6.Name = "tb6";
             tb6.Size = new Size(240, 29);
             tb6.TabIndex = 71;
@@ -442,7 +453,7 @@
             label10.Anchor = AnchorStyles.Top;
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI", 12F);
-            label10.Location = new Point(0, 15);
+            label10.Location = new Point(10, 15);
             label10.Name = "label10";
             label10.Size = new Size(63, 21);
             label10.TabIndex = 70;
@@ -539,12 +550,123 @@
             label13.TabIndex = 76;
             label13.Text = "Vreme pocetka:";
             // 
+            // panelSerija
+            // 
+            panelSerija.Anchor = AnchorStyles.Top;
+            panelSerija.Controls.Add(date3);
+            panelSerija.Controls.Add(label20);
+            panelSerija.Controls.Add(date2);
+            panelSerija.Controls.Add(tb10);
+            panelSerija.Controls.Add(label19);
+            panelSerija.Controls.Add(label16);
+            panelSerija.Controls.Add(tb9);
+            panelSerija.Controls.Add(label17);
+            panelSerija.Controls.Add(label18);
+            panelSerija.Location = new Point(40, 749);
+            panelSerija.Name = "panelSerija";
+            panelSerija.Size = new Size(449, 261);
+            panelSerija.TabIndex = 79;
+            // 
+            // date3
+            // 
+            date3.Anchor = AnchorStyles.Top;
+            date3.Font = new Font("Segoe UI", 11F);
+            date3.Location = new Point(144, 217);
+            date3.Name = "date3";
+            date3.Size = new Size(293, 27);
+            date3.TabIndex = 82;
+            // 
+            // label20
+            // 
+            label20.Anchor = AnchorStyles.Top;
+            label20.AutoSize = true;
+            label20.Font = new Font("Segoe UI", 12F);
+            label20.Location = new Point(6, 217);
+            label20.Name = "label20";
+            label20.Size = new Size(129, 21);
+            label20.TabIndex = 81;
+            label20.Text = "Datum zavrsetka:";
+            // 
+            // date2
+            // 
+            date2.Anchor = AnchorStyles.Top;
+            date2.Font = new Font("Segoe UI", 11F);
+            date2.Location = new Point(144, 175);
+            date2.Name = "date2";
+            date2.Size = new Size(293, 27);
+            date2.TabIndex = 79;
+            // 
+            // tb10
+            // 
+            tb10.Anchor = AnchorStyles.Top;
+            tb10.Font = new Font("Segoe UI", 12F);
+            tb10.Location = new Point(75, 84);
+            tb10.Name = "tb10";
+            tb10.Size = new Size(371, 85);
+            tb10.TabIndex = 80;
+            tb10.Text = "";
+            // 
+            // label19
+            // 
+            label19.Anchor = AnchorStyles.Top;
+            label19.AutoSize = true;
+            label19.BorderStyle = BorderStyle.Fixed3D;
+            label19.Font = new Font("Segoe UI", 12F);
+            label19.Location = new Point(11, 13);
+            label19.Name = "label19";
+            label19.Size = new Size(147, 23);
+            label19.TabIndex = 79;
+            label19.Text = "Podaci prve sezone:";
+            // 
+            // label16
+            // 
+            label16.Anchor = AnchorStyles.Top;
+            label16.AutoSize = true;
+            label16.Font = new Font("Segoe UI", 12F);
+            label16.Location = new Point(25, 181);
+            label16.Name = "label16";
+            label16.Size = new Size(110, 21);
+            label16.TabIndex = 70;
+            label16.Text = "Datum objave:";
+            // 
+            // tb9
+            // 
+            tb9.Anchor = AnchorStyles.Top;
+            tb9.Font = new Font("Segoe UI", 12F);
+            tb9.Location = new Point(77, 46);
+            tb9.Name = "tb9";
+            tb9.Size = new Size(369, 29);
+            tb9.TabIndex = 76;
+            // 
+            // label17
+            // 
+            label17.Anchor = AnchorStyles.Top;
+            label17.AutoSize = true;
+            label17.Font = new Font("Segoe UI", 12F);
+            label17.Location = new Point(21, 84);
+            label17.Name = "label17";
+            label17.Size = new Size(45, 21);
+            label17.TabIndex = 75;
+            label17.Text = "Opis:";
+            // 
+            // label18
+            // 
+            label18.Anchor = AnchorStyles.Top;
+            label18.AutoSize = true;
+            label18.Font = new Font("Segoe UI", 12F);
+            label18.Location = new Point(10, 49);
+            label18.Name = "label18";
+            label18.Size = new Size(61, 21);
+            label18.TabIndex = 76;
+            label18.Text = "Naslov:";
+            // 
             // DodajSadrzaj
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.GhostWhite;
-            ClientSize = new Size(803, 738);
+            ClientSize = new Size(803, 1061);
+            Controls.Add(panelSerija);
             Controls.Add(panelPrenos);
             Controls.Add(panelFilm);
             Controls.Add(groupBox1);
@@ -582,6 +704,8 @@
             ((System.ComponentModel.ISupportInitialize)num2).EndInit();
             panelPrenos.ResumeLayout(false);
             panelPrenos.PerformLayout();
+            panelSerija.ResumeLayout(false);
+            panelSerija.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -628,5 +752,15 @@
         private TextBox tb8;
         private Label label14;
         private CheckBox checkBox1;
+        private Panel panelSerija;
+        private Label label16;
+        private Label label17;
+        private Label label18;
+        private Label label19;
+        private DateTimePicker date3;
+        private Label label20;
+        private DateTimePicker date2;
+        private RichTextBox tb10;
+        private TextBox tb9;
     }
 }

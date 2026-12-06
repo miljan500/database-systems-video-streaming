@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SBP_VideoStreaming.DTOs;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,30 +16,122 @@ namespace SBP_VideoStreaming.Forme.Sadrzaji
         public DodajSadrzaj()
         {
             InitializeComponent();
-
-
-
-            cbUzrast.SelectedIndex = 0;
-            cbStatusObjave.SelectedIndex = 0;
-            cbStatusPrenosa.SelectedIndex = 0;
-
-            this.Height -= 100;
-
-            panelFilm.Visible = true;
-            panelPrenos.Visible = false;
-            Point panelTopLeft = new Point(56, 402);
-            panelPrenos.Location = panelTopLeft;
-            panelFilm.Location = panelTopLeft;
         }
 
         private void btnDodaj_Click(object sender, EventArgs e)
         {
+            if (!ValidirajPolja())
+                return;
 
+            bool uspesno = false;
+            string poruka = "";
+
+            if (rbFilm.Checked)
+            {
+                uspesno = DTOManager.SacuvajFilm(KreirajFilmIzForme());
+                poruka = "Film je uspešno dodat!";
+            }
+            else if (rbSerija.Checked)
+            {
+                uspesno = DTOManager.SacuvajSeriju(KreirajSerijuIzForme());
+                poruka = "Serija je uspešno dodata!";
+            }
+            else if (rbPrenosUzivo.Checked)
+            {
+                uspesno = DTOManager.SacuvajPrenosUzivo(KreirajPrenosUzivoIzForme());
+                poruka = "Prenos uživo je uspešno dodat!";
+            }
+
+            if (uspesno)
+            {
+                MessageBox.Show(poruka, "Uspeh", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
+        }
+        private FilmBasic KreirajFilmIzForme()
+        {
+            return new FilmBasic
+            {
+                Naslov = tb1.Text.Trim(),
+                Opis = tb2.Text.Trim(),
+                Originalni_naslov = tb3.Text.Trim(),
+                Godina_produkcije = (int)num1.Value,
+                Originalni_jezik = tb4.Text.Trim(),
+                Zemlja_porekla = tb5.Text.Trim(),
+                Uzrastna_oznaka = cbUzrast.SelectedItem?.ToString().Trim().Replace(" ", "_") ?? string.Empty,
+                Status_objave = cbStatusObjave.SelectedItem?.ToString().Trim().Replace(" ", "_") ?? string.Empty,
+                Reziser = tb6.Text.Trim(),
+                Scenarista = tb7.Text.Trim(),
+                Trajanje = (int)num2.Value,
+                Zanrovi = new List<string>(),
+                Nagrade = new List<string>()
+            };
+        }
+
+        private SerijaBasic KreirajSerijuIzForme()
+        {
+            var serijaDto = new SerijaBasic
+            {
+                Naslov = tb1.Text.Trim(),
+                Opis = tb2.Text.Trim(),
+                Originalni_naslov = tb3.Text.Trim(),
+                Godina_produkcije = (int)num1.Value,
+                Originalni_jezik = tb4.Text.Trim(),
+                Zemlja_porekla = tb5.Text.Trim(),
+                Uzrastna_oznaka = cbUzrast.SelectedItem?.ToString().Trim().Replace(" ", "_") ?? string.Empty,
+                Status_objave = cbStatusObjave.SelectedItem?.ToString().Trim().Replace(" ", "_") ?? string.Empty
+            };
+
+            var prvaSezona = new SezonaBasic
+            {
+                Redni_broj_sezone = 1,
+                Naslov = tb9.Text.Trim(),
+                Datum_objave = date2.Value,
+                Datum_zavrsetka = date3.Value,
+                Opis = tb10.Text.Trim(),
+            };
+
+            serijaDto.Sezone.Add(prvaSezona);
+
+            return serijaDto;
+        }
+
+        private PrenosUzivoBasic KreirajPrenosUzivoIzForme()
+        {
+            return new PrenosUzivoBasic
+            {
+                Naslov = tb1.Text.Trim(),
+                Opis = tb2.Text.Trim(),
+                Originalni_naslov = tb3.Text.Trim(),
+                Godina_produkcije = (int)num1.Value,
+                Originalni_jezik = tb4.Text.Trim(),
+                Zemlja_porekla = tb5.Text.Trim(),
+                Uzrastna_oznaka = cbUzrast.SelectedItem?.ToString().Trim().Replace(" ", "_") ?? string.Empty,
+                Status_objave = cbStatusObjave.SelectedItem?.ToString().Trim().Replace(" ", "_") ?? string.Empty,
+                Vreme_pocetka = date1.Value,
+                Kanal_emitovanja = tb8.Text.Trim(),
+                Status_prenosa = cbStatusPrenosa.SelectedItem?.ToString().Trim().Replace(" ", "_") ?? string.Empty,
+                Dostupnost_naknadnog_gledanja = checkBox1.Checked
+            };
         }
 
         private void DodajSadrzaj_Load(object sender, EventArgs e)
         {
+            cbUzrast.SelectedIndex = 0;
+            cbStatusObjave.SelectedIndex = 0;
+            cbStatusPrenosa.SelectedIndex = 0;
 
+            this.Height -= 400;
+
+            panelFilm.Visible = true;
+            panelPrenos.Visible = false;
+            panelSerija.Visible = false;
+            Point panelTopLeft = new Point(40, 402);
+            Point panelTopLeftSerija = new Point(40, 387);
+            panelPrenos.Location = panelTopLeft;
+            panelFilm.Location = panelTopLeft;
+            panelSerija.Location = panelTopLeftSerija;
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -51,6 +144,7 @@ namespace SBP_VideoStreaming.Forme.Sadrzaji
         {
             panelFilm.Visible = rbFilm.Checked;
             panelPrenos.Visible = rbPrenosUzivo.Checked;
+            panelSerija.Visible = rbSerija.Checked;
         }
 
         private void rbFilm_CheckedChanged(object sender, EventArgs e)
@@ -68,21 +162,45 @@ namespace SBP_VideoStreaming.Forme.Sadrzaji
             radioCheckedChangeMain();
         }
 
+        private bool ValidirajPolja()
+        {
+            if (string.IsNullOrWhiteSpace(tb1.Text))
+            {
+                MessageBox.Show("Unesite naslov sadržaja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                tb1.Focus();
+                return false;
+            }
+
+            return true;
+        }
+
+        private void OcistiPolja(Control parent)
+        {
+            foreach (Control kontrola in parent.Controls)
+            {
+                if (kontrola is TextBox tb)
+                    tb.Clear();
+
+                else if (kontrola is NumericUpDown num)
+                    num.Value = num.Minimum;
+
+                else if (kontrola is DateTimePicker dtp)
+                    dtp.Value = DateTime.Today;
+
+                else if (kontrola is ComboBox cb)
+                    cb.SelectedIndex = 0;
+
+                else if (kontrola is RichTextBox rtb)
+                    rtb.Clear();
+
+                else if (kontrola is Panel panel)
+                    OcistiPolja(panel);
+            }
+        }
+
         private void button2_Click(object sender, EventArgs e)
         {
-            tb1.Text = "";
-            tb2.Text = "";
-            tb3.Text = "";
-            tb4.Text = "";
-            tb5.Text = "";
-            tb6.Text = "";
-            tb7.Text = "";
-            tb8.Text = "";
-
-            num1.Value = 2026;
-            num2.Value = 20;
-
-
+            OcistiPolja(this);
         }
     }
 }
