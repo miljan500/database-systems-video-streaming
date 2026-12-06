@@ -98,6 +98,7 @@
             btnDodaj.TabIndex = 0;
             btnDodaj.Text = "Dodaj +";
             btnDodaj.UseVisualStyleBackColor = false;
+            btnDodaj.Click += btnDodaj_Click;
             // 
             // button2
             // 

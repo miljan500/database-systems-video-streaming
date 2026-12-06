@@ -1,4 +1,5 @@
 ﻿using SBP_VideoStreaming.Entiteti;
+using SBP_VideoStreaming.Forme.Sadrzaji;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,6 +17,7 @@ namespace SBP_VideoStreaming.Forme
         public SadrzajiForma()
         {
             InitializeComponent();
+            cbTip.SelectedIndex = 0;
         }
 
         private void SadrzajiForma_Load(object sender, EventArgs e)
@@ -61,6 +63,13 @@ namespace SBP_VideoStreaming.Forme
         private void button1_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnDodaj_Click(object sender, EventArgs e)
+        {
+            DodajSadrzaj dodajForma = new DodajSadrzaj();
+            if (dodajForma.ShowDialog() == DialogResult.OK)
+                PopuniPodatke();
         }
     }
 }
