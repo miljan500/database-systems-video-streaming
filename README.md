@@ -40,3 +40,6 @@ promena kvaliteta i prijava problema.
 ## EER Dijagram:
 <img width="2668" height="1833" alt="EER_dijagram" src="https://github.com/user-attachments/assets/389d6900-27fc-4d3f-8442-56b7271c4acb" />
 
+## Relacioni Model:
+<img width="1816" height="1521" alt="sbp_videostreaming_db" src="https://github.com/user-attachments/assets/c310f85e-4d54-43c8-9601-992c589b2907" />
+
