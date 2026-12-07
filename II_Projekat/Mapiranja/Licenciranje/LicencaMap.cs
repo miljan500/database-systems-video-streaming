@@ -11,7 +11,7 @@ namespace SBP_VideoStreaming.Mapiranja
 
             Id(x => x.ID_licence)
                 .Column("ID_licence")
-                .GeneratedBy.Assigned();
+                .GeneratedBy.TriggerIdentity();
 
             Map(x => x.Nosilac_prava).Column("Nosilac_prava");
             Map(x => x.Datum_od).Column("Datum_od");
